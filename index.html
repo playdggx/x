@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TikTok Pixel Code Start -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t;
+      var ttq = w[t] = w[t] || [];
+      ttq.methods = [
+        "page","track","identify","instances","debug","on","off","once","ready",
+        "alias","group","enableCookie","disableCookie","holdConsent",
+        "revokeConsent","grantConsent"
+      ];
+      ttq.setAndDefer = function (t, e) {
+        t[e] = function () {
+          t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+        };
+      };
+      for (var i = 0; i < ttq.methods.length; i++) {
+        ttq.setAndDefer(ttq, ttq.methods[i]);
+      }
+      ttq.instance = function (t) {
+        var e = ttq._i[t] || [];
+        for (var n = 0; n < ttq.methods.length; n++) {
+          ttq.setAndDefer(e, ttq.methods[n]);
+        }
+        return e;
+      };
+      ttq.load = function (e, n) {
+        var i = "https://analytics.tiktok.com/i18n/pixel/events.js";
+        ttq._i = ttq._i || {};
+        ttq._i[e] = [];
+        ttq._i[e]._u = i;
+        ttq._t = ttq._t || {};
+        ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[e] = n || {};
+        n = d.createElement("script");
+        n.type = "text/javascript";
+        n.async = true;
+        n.src = i + "?sdkid=" + e + "&lib=" + t;
+        var s = d.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(n, s);
+      };
+
+      ttq.load('D6TSV13C77U4GR00DLF0');
+      ttq.page();
+    }(window, document, 'ttq');
+  </script>
+  <!-- TikTok Pixel Code End -->
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-soft: #111214;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.04);
+      --line: rgba(255,255,255,0.12);
+      --text: #f4efe4;
+      --muted: #c8c0b1;
+      --gold: #d8b36a;
+      --gold-soft: rgba(216,179,106,0.16);
+      --red: #c62828;
+      --red-hover: #df3b3b;
+      --white-btn: rgba(255,255,255,0.08);
+      --shadow: 0 24px 60px rgba(0,0,0,0.42);
+      --radius: 26px;
+      --tg-link: "https://t.me/+fdWUAplzySo4MjRi";
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(16, 94, 56, 0.46), transparent 34%),
+        radial-gradient(circle at 20% 16%, rgba(255,255,255,0.04), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(255,255,255,0.03), transparent 20%),
+        linear-gradient(180deg, #070708 0%, #0d0d0f 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,0.05), transparent 18%),
+        radial-gradient(circle at 73% 24%, rgba(255,255,255,0.03), transparent 22%),
+        radial-gradient(circle at 50% 82%, rgba(255,255,255,0.02), transparent 28%);
+      filter: blur(40px);
+      animation: smoke 12s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background: linear-gradient(to bottom, rgba(216,179,106,0.05), transparent 24%, transparent 76%, rgba(216,179,106,0.04));
+    }
+
+    @keyframes smoke {
+      0% { transform: translateY(0) scale(1); opacity: .82; }
+      100% { transform: translateY(-14px) scale(1.04); opacity: 1; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 470px;
+      min-height: 820px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+        linear-gradient(180deg, rgba(16,57,38,0.68) 0%, rgba(7,16,11,0.84) 100%);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .table-glow {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 11%;
+      height: 270px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(23,120,73,0.56) 0%, rgba(18,72,46,0.28) 46%, transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .gold-line {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 24px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(216,179,106,0.7), transparent);
+    }
+
+    .screen {
+      display: none;
+      min-height: 820px;
+      padding: 56px 28px 30px;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn .45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-tag {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: .95;
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: .98;
+    }
+
+    h2 {
+      font-size: 34px;
+      line-height: 1.02;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+      margin: 18px 0 0;
+      max-width: 370px;
+    }
+
+    .hero-area {
+      padding-top: 8px;
+    }
+
+    .poker-visual {
+      position: relative;
+      height: 300px;
+      margin: 26px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cards-stack {
+      position: relative;
+      width: 270px;
+      height: 180px;
+    }
+
+    .card {
+      width: 114px;
+      height: 160px;
+      border-radius: 16px;
+      position: absolute;
+      top: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.17), rgba(255,255,255,0.04)),
+        rgba(16,16,18,0.95);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 28px;
+      transition: transform .8s ease, opacity .5s ease, filter .3s ease;
+      backface-visibility: hidden;
+    }
+
+    .card.back {
+      background:
+        linear-gradient(135deg, rgba(216,179,106,0.24), rgba(255,255,255,0.05)),
+        #651919;
+      color: rgba(255,255,255,0.92);
+      font-size: 30px;
+    }
+
+    .card.one { left: 14px; transform: rotate(-11deg); }
+    .card.two { right: 14px; transform: rotate(11deg); }
+
+    .center-chip {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, rgba(216,179,106,0.2), rgba(216,179,106,0.05)),
+        rgba(0,0,0,0.34);
+      border: 1px solid rgba(216,179,106,0.34);
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      box-shadow: 0 0 35px rgba(216,179,106,0.08);
+    }
+
+    .btns {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button, a.cta {
+      appearance: none;
+      border: 0;
+      outline: none;
+      cursor: pointer;
+      border-radius: 16px;
+      min-height: 58px;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform .15s ease, opacity .15s ease, background .2s ease, border-color .2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    button:hover, a.cta:hover { transform: translateY(-1px); }
+    button:active, a.cta:active { transform: translateY(1px); }
+
+    .btn-red {
+      background: linear-gradient(180deg, var(--red-hover), var(--red));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(197,40,40,0.24);
+    }
+
+    .btn-light {
+      background: var(--white-btn);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .bottom-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.54);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .reveal-box,
+    .soft-box {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .reveal-box { min-height: 270px; }
+
+    .reveal-status {
+      color: var(--gold);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      margin-bottom: 18px;
+    }
+
+    .reveal-result {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-top: 16px;
+      min-height: 72px;
+    }
+
+    .small-text {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 16px;
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 16px;
+    }
+
+    .feature span {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pick-card {
+      height: 132px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(135deg, rgba(216,179,106,0.2), rgba(255,255,255,0.04)),
+        #621919;
+      color: rgba(255,255,255,0.92);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease, filter .2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+    }
+
+    .pick-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(216,179,106,0.45);
+      box-shadow: 0 14px 24px rgba(0,0,0,0.24);
+    }
+
+    .pick-card.selected,
+    .pick-card.revealed {
+      border-color: rgba(216,179,106,0.7);
+      box-shadow: 0 0 0 1px rgba(216,179,106,0.26), 0 14px 26px rgba(0,0,0,0.25);
+    }
+
+    .pick-card.good {
+      background:
+        linear-gradient(135deg, rgba(216,179,106,0.24), rgba(255,255,255,0.06)),
+        #173a28;
+    }
+
+    .final-box {
+      margin-top: 18px;
+      padding: 24px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at top, rgba(216,179,106,0.18), transparent 45%),
+        rgba(255,255,255,0.05);
+      border: 1px solid rgba(216,179,106,0.22);
+      text-align: center;
+    }
+
+    .telegram-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .final-box p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+      margin: 10px 0 22px;
+    }
+
+    .micro-proof {
+      margin-top: 14px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.62);
+    }
+
+    .footer-mini {
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pulse {
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(197,40,40,0.38); }
+      70% { box-shadow: 0 0 0 14px rgba(197,40,40,0); }
+      100% { box-shadow: 0 0 0 0 rgba(197,40,40,0); }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0; }
+      .app {
+        min-height: 100vh;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .screen { min-height: 100vh; }
+      h1 { font-size: 38px; }
+      h2 { font-size: 31px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app">
+      <div class="table-glow"></div>
+      <div class="gold-line"></div>
+
+      <!-- SCREEN 1 -->
+      <section class="screen active" id="screen1">
+        <div>
+          <div class="top-tag">Poker decision</div>
+          <div class="hero-area">
+            <h1>Він пішов ва-банк.<br>Тисне… чи справді має руку?</h1>
+            <p class="lead">
+              У тебе лише кілька секунд на рішення. Перевірити, відступити чи спробувати
+              прочитати суперника? Зроби свій хід — і подивись, що ховалося за цим олл-іном.
+            </p>
+          </div>
+
+          <div class="poker-visual">
+            <div class="cards-stack">
+              <div class="card back one">🂠</div>
+              <div class="card back two">🂠</div>
+              <div class="center-chip">all-in</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="btns">
+            <button class="btn-red" onclick="goToReveal('check')">🔴 Перевірити</button>
+            <button class="btn-light" onclick="goToReveal('fold')">⚪ Скинути карти</button>
+          </div>
+          <div class="bottom-note">У покері правда відкривається тільки після рішення</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2 -->
+      <section class="screen" id="screen2">
+        <div>
+          <div class="top-tag">Розкриття</div>
+          <h2>Карти відкриваються…</h2>
+          <p class="lead">
+            Ще мить — і стане зрозуміло, що це було: холодний блеф, тиск у потрібний момент
+            чи рука, з якою йдуть до кінця.
+          </p>
+
+          <div class="reveal-box">
+            <div class="reveal-status" id="revealStatus">аналізуємо ситуацію</div>
+
+            <div class="poker-visual" style="height: 180px; margin: 0;">
+              <div class="cards-stack">
+                <div class="card back one" id="revealCard1">🂠</div>
+                <div class="card back two" id="revealCard2">🂠</div>
+              </div>
+            </div>
+
+            <div class="reveal-result" id="revealResult">...</div>
+            <div class="small-text" id="revealSubtext">
+              Іноді одна роздача показує про гравця більше, ніж цілий вечір за столом.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="btns">
+            <button class="btn-red hidden" id="afterRevealBtn" onclick="goToEngage()">Показати далі</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3 -->
+      <section class="screen" id="screen3">
+        <div>
+          <div class="top-tag">Гра тільки починається</div>
+          <h2>Хочеш більше таких моментів?</h2>
+          <p class="lead">
+            У Telegram-каналі щодня з’являються роздачі, де все вирішують деталі:
+            тиск, таймінг, помилки, добори, блефи й рішення, які хочеться розбирати до кінця.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature"><span>♠</span> роздачі, які хочеться додивитися до шоудауну</div>
+            <div class="feature"><span>♠</span> ситуації, де одна деталь змінює весь розклад</div>
+            <div class="feature"><span>♠</span> жива напруга гри та відчуття моменту всередині каналу</div>
+          </div>
+
+          <div class="soft-box" style="margin-top: 28px;">
+            <div class="reveal-status">Останній вибір</div>
+            <div class="small-text">
+              Обери карту. Іноді інтуїція підказує правильний напрямок ще до того, як усе можна
+              пояснити логікою.
+            </div>
+
+            <div class="pick-grid" id="pickGrid">
+              <div class="pick-card" data-index="0">🂠</div>
+              <div class="pick-card" data-index="1">🂠</div>
+              <div class="pick-card" data-index="2">🂠</div>
+            </div>
+
+            <div class="reveal-result" id="pickResult" style="font-size: 26px; min-height: 64px; margin-top: 22px;"></div>
+            <div class="small-text" id="pickSubtext"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="btns">
+            <button class="btn-red hidden" id="toFinalBtn" onclick="goToFinal()">Відкрити канал</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4 -->
+      <section class="screen" id="screen4">
+        <div>
+          <div class="top-tag">Фінальний вибір</div>
+          <h2>Приєднуйся до Telegram-каналу</h2>
+          <p class="lead">
+            Усе найцікавіше — всередині. Нові роздачі, сильні моменти, напруга рішень і той
+            самий ритм гри, заради якого хочеться повертатися знову.
+          </p>
+
+          <div class="final-box">
+            <div class="telegram-badge">🔥 Нові роздачі • жива напруга • атмосфера гри</div>
+            <h2 style="font-size: 28px;">Переходь у Telegram</h2>
+            <p>
+              Саме там починається справжнє занурення: свіжі покерні ситуації, розбори,
+              емоція рішень і формат, у якому ти не просто дивишся — а входиш у ритм гри
+              разом з іншими.
+            </p>
+
+            <a
+              class="cta btn-red pulse"
+              href="https://t.me/+fdWUAplzySo4MjRi"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackTelegramClick('final_main_cta')"
+            >
+              Перейти в Telegram
+            </a>
+
+            <div class="micro-proof">
+              Перейди в канал і увійди в атмосферу гри вже з першої роздачі.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-mini">
+          poker funnel / telegram conversion
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_LINK = "https://t.me/+fdWUAplzySo4MjRi";
+
+    const results = [
+      {
+        title: "Це був блеф.",
+        subtext: "Усе виглядало переконливо. Саме тому такі роздачі так складно читати з першого погляду.",
+        cards: ["A♠", "5♦"]
+      },
+      {
+        title: "Це була сильна рука.",
+        subtext: "Іноді найнебезпечніша агресія — це не вистава, а чиста сила, з якою йдуть до кінця.",
+        cards: ["K♠", "K♥"]
+      },
+      {
+        title: "Ти був близько.",
+        subtext: "Найцікавіші моменти — ті, де блеф і сила виглядають майже однаково переконливо.",
+        cards: ["Q♣", "J♣"]
+      }
+    ];
+
+    let selectedReveal = null;
+    let winningPick = Math.floor(Math.random() * 3);
+
+    function safeTrack(eventName, payload = {}) {
+      try {
+        if (typeof ttq !== "undefined" && ttq.track) {
+          ttq.track(eventName, payload);
+        }
+      } catch (e) {}
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToReveal(action) {
+      safeTrack("ClickButton", {
+        button_name: action === "check" ? "check_button" : "fold_button",
+        page_section: "screen1"
+      });
+
+      showScreen("screen2");
+      safeTrack("ViewContent", { content_name: "screen2_reveal" });
+      playReveal(action);
+    }
+
+    function playReveal(action) {
+      const reveal = results[Math.floor(Math.random() * results.length)];
+      selectedReveal = reveal;
+
+      const status = document.getElementById("revealStatus");
+      const result = document.getElementById("revealResult");
+      const sub = document.getElementById("revealSubtext");
+      const c1 = document.getElementById("revealCard1");
+      const c2 = document.getElementById("revealCard2");
+      const btn = document.getElementById("afterRevealBtn");
+
+      btn.classList.add("hidden");
+      result.textContent = "...";
+      sub.textContent = action === "fold"
+        ? "Ти вирішив відступити. Але зараз побачимо, чи було це обережністю… чи втраченим шансом."
+        : "Ти натиснув перевірку. Ще мить — і стане ясно, чи це був сміливий колл, чи дорога помилка.";
+
+      c1.className = "card back one";
+      c2.className = "card back two";
+      c1.textContent = "🂠";
+      c2.textContent = "🂠";
+
+      status.textContent = "аналізуємо ситуацію";
+
+      setTimeout(() => {
+        status.textContent = "відкриваємо першу карту";
+        c1.className = "card one";
+        c1.textContent = reveal.cards[0];
+      }, 900);
+
+      setTimeout(() => {
+        status.textContent = "відкриваємо другу карту";
+        c2.className = "card two";
+        c2.textContent = reveal.cards[1];
+      }, 1700);
+
+      setTimeout(() => {
+        status.textContent = "результат";
+        result.textContent = reveal.title;
+        sub.textContent = reveal.subtext;
+        btn.classList.remove("hidden");
+
+        safeTrack("CompleteRegistration", {
+          funnel_step: "reveal_complete",
+          reveal_result: reveal.title
+        });
+      }, 2400);
+    }
+
+    function goToEngage() {
+      showScreen("screen3");
+      safeTrack("ViewContent", { content_name: "screen3_engage" });
+      initPickGame();
+    }
+
+    function initPickGame() {
+      const cards = document.querySelectorAll(".pick-card");
+      const pickResult = document.getElementById("pickResult");
+      const pickSubtext = document.getElementById("pickSubtext");
+      const toFinalBtn = document.getElementById("toFinalBtn");
+
+      pickResult.textContent = "";
+      pickSubtext.textContent = "";
+      toFinalBtn.classList.add("hidden");
+      winningPick = Math.floor(Math.random() * 3);
+
+      cards.forEach(card => {
+        card.classList.remove("selected", "revealed", "good");
+        card.textContent = "🂠";
+        card.onclick = () => {
+          if (pickResult.textContent) return;
+
+          const index = Number(card.dataset.index);
+          card.classList.add("selected");
+
+          cards.forEach((c, i) => {
+            c.classList.add("revealed");
+            if (i === winningPick) {
+              c.classList.add("good");
+              c.textContent = "A♠";
+            } else {
+              c.textContent = i === index ? "10♦" : "7♣";
+            }
+          });
+
+          if (index === winningPick) {
+            pickResult.textContent = "Точне відчуття моменту.";
+            pickSubtext.textContent = "Саме заради таких роздач і повертаються знову. У каналі — ще більше подібних ситуацій, де напруга тримає до кінця.";
+          } else {
+            pickResult.textContent = "Майже.";
+            pickSubtext.textContent = "У цьому і весь азарт: одна дрібниця — і вся ситуація читається зовсім інакше. У каналі таких моментів значно більше.";
+          }
+
+          toFinalBtn.classList.remove("hidden");
+
+          safeTrack("ClickButton", {
+            button_name: "mini_game_card_pick",
+            page_section: "screen3",
+            picked_index: index,
+            was_correct: index === winningPick
+          });
+        };
+      });
+    }
+
+    function goToFinal() {
+      showScreen("screen4");
+      safeTrack("ViewContent", { content_name: "screen4_final" });
+    }
+
+    function trackTelegramClick(source) {
+      safeTrack("ClickButton", {
+        button_name: "telegram_cta",
+        source: source
+      });
+
+      safeTrack("SubmitForm", {
+        destination: TELEGRAM_LINK,
+        source: source
+      });
+    }
+  </script>
+</body>
+</html>
